@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+
+const allPosts = await getCollection("blog");
+---
+
+<section class="py-24 px-6 lg:px-20" id="blog">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-4xl font-black mb-2">Consejos de Salud</h2>
+                <p class="text-slate-500">Blog informativo de SBV</p>
+            </div>
+            <a
+                class="text-primary font-bold hover:underline flex items-center gap-2"
+                href="#"
+            >
+                Ver todo el blog <span class="material-symbols-outlined text-sm"
+                    >arrow_forward</span
+                >
+            </a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            {
+                allPosts.map((post) => (
+                    <div class="group cursor-pointer">
+                        <div class="rounded-2xl overflow-hidden aspect-video mb-4 relative">
+                            <img
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                alt={post.data.title}
+                                src={post.data.image}
+                            />
+                            <div class="absolute top-4 left-4 bg-primary text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
+                                {post.data.category}
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+                            {post.data.title}
+                        </h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">
+                            {post.data.description}
+                        </p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
